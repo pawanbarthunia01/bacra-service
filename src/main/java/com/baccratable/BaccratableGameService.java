@@ -1,12 +1,22 @@
 package com.baccratable;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
 public class BaccratableGameService {
     public enum BetResult {
         WIN, LOSE, TIE
     }
 
+    @Autowired
+    private BetRecordRepository betRecordRepository;
+
     /**
      * Evaluates the under_five bet based on two card values.
+     *
      * @param card1 First card value
      * @param card2 Second card value
      * @return BetResult (WIN, LOSE, TIE)
@@ -21,5 +31,9 @@ public class BaccratableGameService {
         } else {
             return BetResult.LOSE;
         }
+    }
+
+    public List<BetRecord> searchUnderFiveBets() {
+        return betRecordRepository.findUnderFiveBets();
     }
 }
